@@ -7,15 +7,15 @@
 	const el = wp.element.createElement;
 	const { __ } = wp.i18n;
 
-	wp.blocks.registerBlockType( 'helferblock/anmeldung', {
+	wp.blocks.registerBlockType( 'helfer-anmeldung/formular', {
 		edit() {
 			return el(
 				'div',
 				wp.blockEditor.useBlockProps(),
 				el( wp.components.Placeholder, {
 					icon: 'groups',
-					label: __( 'Helfer-Anmeldung', 'helferblock' ),
-					instructions: __( 'Auf der Website steht hier das Formular mit den freien Plätzen. Tage, Zeitslots und Bereiche werden im Menü „Helfer“ unter „Einstellungen“ gepflegt.', 'helferblock' ),
+					label: __( 'Helfer-Anmeldung', 'wp-helfer-anmeldung' ),
+					instructions: __( 'Auf der Website steht hier das Formular mit den freien Plätzen. Tage, Zeitslots und Bereiche werden im Menü „Helfer“ unter „Einstellungen“ gepflegt.', 'wp-helfer-anmeldung' ),
 				} )
 			);
 		},

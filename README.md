@@ -1,4 +1,4 @@
-# Helferblock
+# WP Helfer-Anmeldung
 
 WordPress-Plugin, mit dem sich Helfer für Feste und Veranstaltungen selbst eintragen, vom Tag der offenen Tür über Schul- und Vereinsfest bis zum Turnier. Die Organisation legt Tage, Zeitslots und Bereiche fest, das Formular zeigt freie Plätze, und im Backend steht jederzeit, wo noch jemand fehlt.
 
@@ -6,7 +6,7 @@ WordPress-Plugin, mit dem sich Helfer für Feste und Veranstaltungen selbst eint
 
 Nutzen, anpassen und weitergeben ist ausdrücklich erwünscht. Alle Bilder zeigen erfundene Daten aus der Demo.
 
-[**Im Browser ausprobieren**](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/troesner-clesk/wp-helferblock/main/scripts/demo/blueprint.json) (WordPress Playground, nichts zu installieren) oder [**Plugin herunterladen**](https://github.com/troesner-clesk/wp-helferblock/releases/latest/download/helferblock.zip)
+[**Im Browser ausprobieren**](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/troesner-clesk/wp-helfer-anmeldung/main/scripts/demo/blueprint.json) (WordPress Playground, nichts zu installieren) oder [**Plugin herunterladen**](https://github.com/troesner-clesk/wp-helfer-anmeldung/releases/latest/download/wp-helfer-anmeldung.zip)
 
 ## Funktionen
 
@@ -26,10 +26,10 @@ Nutzen, anpassen und weitergeben ist ausdrücklich erwünscht. Alle Bilder zeige
 
 ## Installation
 
-1. [helferblock.zip](https://github.com/troesner-clesk/wp-helferblock/releases/latest/download/helferblock.zip) herunterladen.
+1. [wp-helfer-anmeldung.zip](https://github.com/troesner-clesk/wp-helfer-anmeldung/releases/latest/download/wp-helfer-anmeldung.zip) herunterladen.
 2. In WordPress unter Plugins → Plugin hinzufügen → Plugin hochladen die Datei auswählen, installieren und aktivieren.
 3. Unter Helfer → Einstellungen Datum, Zeitslots, Bereiche, Aufbau und Abbau eintragen. Ein paar Beispiele stehen schon da.
-4. Auf einer Seite den Block „Helfer-Anmeldung“ einfügen, ohne Block-Editor den Shortcode `[helferblock]`.
+4. Auf einer Seite den Block „Helfer-Anmeldung“ einfügen, ohne Block-Editor den Shortcode `[helfer_anmeldung]`.
 5. Wenn alles stimmt, in den Einstellungen „Anmeldung ist geöffnet“ ankreuzen. Vorher zeigt die Seite nur, dass die Anmeldung geschlossen ist.
 
 Für ein Update die neue Datei genauso hochladen, WordPress ersetzt dann die alte Version. Anmeldungen und Einstellungen bleiben erhalten.
@@ -58,53 +58,53 @@ Voraussetzungen: WordPress 6.3 und PHP 7.4 oder neuer. Für die Benachrichtigung
 - Beim Löschen des Plugins werden alle Anmeldungen und Einstellungen entfernt, beim Deaktivieren nicht.
 - Es werden keine Daten an Dritte übertragen und keine fremden Skripte geladen.
 
-Sicherheitslücke gefunden? Bitte nicht als öffentliches Issue, sondern über [Security → Report a vulnerability](https://github.com/troesner-clesk/wp-helferblock/security/advisories/new) melden.
+Sicherheitslücke gefunden? Bitte nicht als öffentliches Issue, sondern über [Security → Report a vulnerability](https://github.com/troesner-clesk/wp-helfer-anmeldung/security/advisories/new) melden.
 
 ## Anpassen
 
 Farben und Rundung lassen sich im Theme überschreiben:
 
 ```css
-.helferblock {
-	--helferblock-line: #d0d0d0;               /* Linien */
-	--helferblock-soft: rgba(0, 0, 0, 0.05);   /* zarte Flächen */
-	--helferblock-radius: 0;                   /* Rundung der Ecken */
+.helfer-anmeldung {
+	--helfer-anmeldung-line: #d0d0d0;               /* Linien */
+	--helfer-anmeldung-soft: rgba(0, 0, 0, 0.05);   /* zarte Flächen */
+	--helfer-anmeldung-radius: 0;                   /* Rundung der Ecken */
 }
 ```
 
 | Filter | Wofür | Vorgabe |
 |---|---|---|
-| `helferblock_capability` | Recht für Anmeldungen und Einstellungen, etwa `edit_pages` für Redakteure | `manage_options` |
-| `helferblock_rate_limit` | Versuche je Anschluss in zehn Minuten, `0` schaltet die Begrenzung ab | `30` |
-| `helferblock_client_ip` | IP-Adresse des Besuchers, falls der Server hinter einem Proxy nur dessen Adresse sieht | `REMOTE_ADDR` |
+| `helfer_anmeldung_capability` | Recht für Anmeldungen und Einstellungen, etwa `edit_pages` für Redakteure | `manage_options` |
+| `helfer_anmeldung_rate_limit` | Versuche je Anschluss in zehn Minuten, `0` schaltet die Begrenzung ab | `30` |
+| `helfer_anmeldung_client_ip` | IP-Adresse des Besuchers, falls der Server hinter einem Proxy nur dessen Adresse sieht | `REMOTE_ADDR` |
 
 ```php
 // Beispiel: Redakteure dürfen die Anmeldungen verwalten.
-add_filter( 'helferblock_capability', fn() => 'edit_pages' );
+add_filter( 'helfer_anmeldung_capability', fn() => 'edit_pages' );
 ```
 
 ## Entwicklung
 
-Kein Build-Schritt: Was in `helferblock/` liegt, läuft so in WordPress.
+Kein Build-Schritt: Was in `wp-helfer-anmeldung/` liegt, läuft so in WordPress.
 
 | Datei | Inhalt |
 |---|---|
 | `includes/class-services.php` | Welche Dienste es laut Einstellungen gibt, mit Kennung, Plätzen und Überschneidung |
-| `includes/class-registrations.php` | Tabelle `{prefix}helferblock`, Speichern unter Sperre, Zählen, Löschen |
-| `includes/class-signup.php` | Öffentliche Schnittstelle über `admin-ajax.php` (`helferblock_status`, `helferblock_signup`) |
+| `includes/class-registrations.php` | Tabelle `{prefix}helfer_anmeldung`, Speichern unter Sperre, Zählen, Löschen |
+| `includes/class-signup.php` | Öffentliche Schnittstelle über `admin-ajax.php` (`helfer_anmeldung_status`, `helfer_anmeldung_signup`) |
 | `includes/class-export.php`, `class-xlsx.php` | Excel-Datei |
 | `includes/class-admin.php`, `class-settings.php` | Backend und Einstellungen |
-| `blocks/anmeldung/` | Block, Formular (`view.js`) und Stile |
+| `blocks/formular/` | Block, Formular (`view.js`) und Stile |
 
 ```bash
 # WordPress mit aktiviertem Plugin starten und im Browser öffnen (Node.js nötig, kein Docker)
-npx @wp-playground/cli@latest start --path=./helferblock
+npx @wp-playground/cli@latest start --path=./wp-helfer-anmeldung
 
-# Installationsdatei bauen: dist/helferblock.zip
+# Installationsdatei bauen: dist/wp-helfer-anmeldung.zip
 bash scripts/build-zip.sh
 ```
 
-Fehler und Ideen gern als [Issue](https://github.com/troesner-clesk/wp-helferblock/issues), Änderungen als Pull Request.
+Fehler und Ideen gern als [Issue](https://github.com/troesner-clesk/wp-helfer-anmeldung/issues), Änderungen als Pull Request.
 
 ## Haftung
 

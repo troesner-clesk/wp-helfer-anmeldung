@@ -2,7 +2,7 @@
 /**
  * Anmeldungen in der Datenbank.
  *
- * @package Helferblock
+ * @package Helfer_Anmeldung
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -13,10 +13,10 @@ defined( 'ABSPATH' ) || exit;
  * Die Spalte service hält die Kennung des Dienstes, label seine Beschreibung zum Zeitpunkt der Anmeldung. Sie wird nur
  * gebraucht, wenn der Dienst später aus den Einstellungen verschwindet.
  */
-final class Helferblock_Registrations {
+final class Helfer_Anmeldung_Registrations {
 
 	const DB_VERSION        = '1';
-	const DB_VERSION_OPTION = 'helferblock_db_version';
+	const DB_VERSION_OPTION = 'helfer_anmeldung_db_version';
 
 	/**
 	 * Hooks registrieren.
@@ -34,7 +34,7 @@ final class Helferblock_Registrations {
 	 */
 	public static function table() {
 		global $wpdb;
-		return $wpdb->prefix . 'helferblock';
+		return $wpdb->prefix . 'helfer_anmeldung';
 	}
 
 	/**
@@ -73,7 +73,7 @@ final class Helferblock_Registrations {
 			) $collate;"
 		);
 
-		Helferblock_Settings::install_example();
+		Helfer_Anmeldung_Settings::install_example();
 
 		// Erst als eingerichtet merken, wenn es die Tabelle wirklich gibt. Sonst versucht es der nächste Aufruf wieder.
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- eigene Tabelle.
@@ -91,7 +91,7 @@ final class Helferblock_Registrations {
 	 */
 	public static function drop_with_site( $tables, $site_id ) {
 		global $wpdb;
-		$tables[] = $wpdb->get_blog_prefix( $site_id ) . 'helferblock';
+		$tables[] = $wpdb->get_blog_prefix( $site_id ) . 'helfer_anmeldung';
 		return $tables;
 	}
 
@@ -104,7 +104,7 @@ final class Helferblock_Registrations {
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared -- eigene Tabelle, fester Name, keine Eingaben.
 		$rows   = $wpdb->get_results( 'SELECT * FROM ' . self::table() . ' ORDER BY service, name, id', ARRAY_A );
-		$order  = array_flip( array_keys( Helferblock_Services::all() ) );
+		$order  = array_flip( array_keys( Helfer_Anmeldung_Services::all() ) );
 		$groups = array();
 		foreach ( (array) $rows as $row ) {
 			$groups[ $order[ $row['service'] ] ?? PHP_INT_MAX ][] = $row;
@@ -133,7 +133,7 @@ final class Helferblock_Registrations {
 	 * heißen, und Fremde sollen nicht herausfinden, wer angemeldet ist.
 	 *
 	 * @param array  $person   Angaben: name, email, phone.
-	 * @param array  $services Einträge aus Helferblock_Services::all().
+	 * @param array  $services Einträge aus Helfer_Anmeldung_Services::all().
 	 * @param string $attempt  Zufällige Kennung des Versuchs, leer ohne Schutz vor Wiederholung.
 	 * @return int[]|WP_Error Nummern der neuen Anmeldungen.
 	 */
@@ -151,8 +151,8 @@ final class Helferblock_Registrations {
 					'full',
 					sprintf(
 						/* translators: %s: Dienst, etwa „Empfang, 10:00 – 12:00 Uhr“ */
-						__( 'Inzwischen voll besetzt: %s. Diese Anmeldung wurde nicht gespeichert, bitte die Auswahl anpassen.', 'helferblock' ),
-						Helferblock_Services::label( $service )
+						__( 'Inzwischen voll besetzt: %s. Diese Anmeldung wurde nicht gespeichert, bitte die Auswahl anpassen.', 'wp-helfer-anmeldung' ),
+						Helfer_Anmeldung_Services::label( $service )
 					),
 					409
 				);
@@ -161,10 +161,10 @@ final class Helferblock_Registrations {
 
 		$numbers = array();
 		foreach ( $services as $id => $service ) {
-			$number = self::insert( $person, $id, Helferblock_Services::label( $service ), $attempt );
+			$number = self::insert( $person, $id, Helfer_Anmeldung_Services::label( $service ), $attempt );
 			if ( ! $number ) {
 				array_map( array( __CLASS__, 'delete' ), $numbers );
-				return new WP_Error( 'database', __( 'Die Anmeldung ließ sich nicht speichern. Bitte später noch einmal versuchen.', 'helferblock' ), 503 );
+				return new WP_Error( 'database', __( 'Die Anmeldung ließ sich nicht speichern. Bitte später noch einmal versuchen.', 'wp-helfer-anmeldung' ), 503 );
 			}
 			$numbers[] = $number;
 		}
@@ -256,7 +256,7 @@ final class Helferblock_Registrations {
 	 * @return true[]
 	 */
 	public static function doubles( array $rows ) {
-		$services = Helferblock_Services::all();
+		$services = Helfer_Anmeldung_Services::all();
 		$people   = array();
 		foreach ( $rows as $row ) {
 			$slot = $services[ $row['service'] ]['slot'] ?? '';
@@ -269,7 +269,7 @@ final class Helferblock_Registrations {
 			foreach ( $times as $time => $ids ) {
 				$total = count( $ids );
 				foreach ( $times as $other => $others ) {
-					$total += $other !== $time && Helferblock_Services::overlap( $time, $other ) ? count( $others ) : 0;
+					$total += $other !== $time && Helfer_Anmeldung_Services::overlap( $time, $other ) ? count( $others ) : 0;
 				}
 				if ( $total > 1 ) {
 					$doubles += array_fill_keys( $ids, true );
@@ -288,7 +288,7 @@ final class Helferblock_Registrations {
 	 */
 	public static function with_lock( callable $callback ) {
 		global $wpdb;
-		$name = 'helferblock_' . md5( DB_NAME . self::table() );
+		$name = 'helfer_anmeldung_' . md5( DB_NAME . self::table() );
 
 		// SQLite (etwa in WordPress Playground) kennt GET_LOCK nicht und liefert null, dort geht es ohne Sperre weiter.
 		$quiet = $wpdb->suppress_errors( true );
@@ -297,11 +297,11 @@ final class Helferblock_Registrations {
 		$wpdb->suppress_errors( $quiet );
 
 		if ( '0' === (string) $locked ) {
-			return new WP_Error( 'busy', __( 'Gerade melden sich viele gleichzeitig an. Bitte noch einmal versuchen.', 'helferblock' ), 503 );
+			return new WP_Error( 'busy', __( 'Gerade melden sich viele gleichzeitig an. Bitte noch einmal versuchen.', 'wp-helfer-anmeldung' ), 503 );
 		}
 
 		try {
-			Helferblock_Settings::refresh();
+			Helfer_Anmeldung_Settings::refresh();
 			return $callback();
 		} finally {
 			if ( $locked ) {

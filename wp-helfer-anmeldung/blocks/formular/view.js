@@ -42,7 +42,7 @@
 	}
 
 	/**
-	 * Überschneidung zweier Zeitslots, wie Helferblock_Services::overlap(): auch um einen Tag versetzt vergleichen.
+	 * Überschneidung zweier Zeitslots, wie Helfer_Anmeldung_Services::overlap(): auch um einen Tag versetzt vergleichen.
 	 */
 	function overlap( a, b ) {
 		const [ startA, endA ] = range( a );
@@ -61,32 +61,32 @@
 	let forms = 0;
 
 	function start( root ) {
-		const { url, privacy, texts, labels } = JSON.parse( root.dataset.helferblock );
-		const prefix = 'helferblock-' + ++forms + '-';
+		const { url, privacy, texts, labels } = JSON.parse( root.dataset.helferAnmeldung );
+		const prefix = 'helfer-anmeldung-' + ++forms + '-';
 		const chosen = new Map();
 		let nonce = '';
 		let attempt = newAttempt();
 		let buttons = [];
 
-		const offers = h( 'div', { class: 'helferblock-offers' } );
-		const summary = h( 'div', { class: 'helferblock-summary', hidden: true } );
-		const message = h( 'div', { class: 'helferblock-message', tabindex: '-1', hidden: true } );
-		const submit = h( 'button', { type: 'submit', class: 'helferblock-submit' }, labels.submit );
+		const offers = h( 'div', { class: 'helfer-anmeldung-offers' } );
+		const summary = h( 'div', { class: 'helfer-anmeldung-summary', hidden: true } );
+		const message = h( 'div', { class: 'helfer-anmeldung-message', tabindex: '-1', hidden: true } );
+		const submit = h( 'button', { type: 'submit', class: 'helfer-anmeldung-submit' }, labels.submit );
 		const form = h(
 			'form',
-			{ class: 'helferblock-form', hidden: true, onsubmit: send },
-			h( 'h2', { class: 'helferblock-title' }, texts.form ),
+			{ class: 'helfer-anmeldung-form', hidden: true, onsubmit: send },
+			h( 'h2', { class: 'helfer-anmeldung-title' }, texts.form ),
 			summary,
 			field( 'name', 'text', labels.name, { required: true, maxlength: 150, autocomplete: 'name' } ),
 			field( 'email', 'email', labels.email, { maxlength: 150, autocomplete: 'email' } ),
 			field( 'phone', 'tel', labels.phone, { maxlength: 40, autocomplete: 'tel' } ),
-			h( 'div', { class: 'helferblock-trap', 'aria-hidden': 'true' }, field( 'helferblock_leer', 'text', labels.empty, { tabindex: '-1', autocomplete: 'off' } ) ),
-			privacy ? h( 'p', { class: 'helferblock-note' }, h( 'a', { href: privacy, target: '_blank', rel: 'noopener' }, labels.privacy ) ) : null,
+			h( 'div', { class: 'helfer-anmeldung-trap', 'aria-hidden': 'true' }, field( 'helfer_anmeldung_leer', 'text', labels.empty, { tabindex: '-1', autocomplete: 'off' } ) ),
+			privacy ? h( 'p', { class: 'helfer-anmeldung-note' }, h( 'a', { href: privacy, target: '_blank', rel: 'noopener' }, labels.privacy ) ) : null,
 			submit
 		);
 
 		function field( name, type, label, props ) {
-			return h( 'p', { class: 'helferblock-field' }, h( 'label', { for: prefix + name }, label ), h( 'input', { id: prefix + name, name, type, ...props } ) );
+			return h( 'p', { class: 'helfer-anmeldung-field' }, h( 'label', { for: prefix + name }, label ), h( 'input', { id: prefix + name, name, type, ...props } ) );
 		}
 
 		/**
@@ -118,12 +118,12 @@
 		function dayList( title, days ) {
 			return h(
 				'section',
-				{ class: 'helferblock-section' },
-				h( 'h2', { class: 'helferblock-title' }, title ),
+				{ class: 'helfer-anmeldung-section' },
+				h( 'h2', { class: 'helfer-anmeldung-title' }, title ),
 				h(
 					'div',
-					{ class: 'helferblock-days' },
-					days.map( ( day ) => choice( day, 'helferblock-day', false, day.label, h( 'strong', null, day.day ), day.hint ? h( 'span', null, day.hint ) : null ) )
+					{ class: 'helfer-anmeldung-days' },
+					days.map( ( day ) => choice( day, 'helfer-anmeldung-day', false, day.label, h( 'strong', null, day.day ), day.hint ? h( 'span', null, day.hint ) : null ) )
 				)
 			);
 		}
@@ -143,11 +143,11 @@
 				null,
 				choice(
 					service,
-					'helferblock-cell',
+					'helfer-anmeldung-cell',
 					full,
 					service.label + ': ' + badge + ', ' + count,
-					h( 'span', { class: 'helferblock-cell-slot' }, slot ),
-					h( 'span', { class: 'helferblock-badge helferblock-badge-' + state }, badge ),
+					h( 'span', { class: 'helfer-anmeldung-cell-slot' }, slot ),
+					h( 'span', { class: 'helfer-anmeldung-badge helfer-anmeldung-badge-' + state }, badge ),
 					h( 'small', null, count )
 				)
 			);
@@ -156,11 +156,11 @@
 		function grid( data ) {
 			return h(
 				'section',
-				{ class: 'helferblock-section' },
-				h( 'h2', { class: 'helferblock-title' }, texts.event + ( data.date ? ', ' + data.date : '' ) ),
+				{ class: 'helfer-anmeldung-section' },
+				h( 'h2', { class: 'helfer-anmeldung-title' }, texts.event + ( data.date ? ', ' + data.date : '' ) ),
 				h(
 					'div',
-					{ class: 'helferblock-grid' },
+					{ class: 'helfer-anmeldung-grid' },
 					h(
 						'table',
 						null,
@@ -195,7 +195,7 @@
 			buttons = [];
 			offers.replaceChildren(
 				...[
-					data.open ? null : h( 'p', { class: 'helferblock-closed' }, texts.closed ),
+					data.open ? null : h( 'p', { class: 'helfer-anmeldung-closed' }, texts.closed ),
 					data.open && data.aufbau.length ? dayList( texts.aufbau, data.aufbau ) : null,
 					data.open && data.abbau.length ? dayList( texts.abbau, data.abbau ) : null,
 					data.open && data.areas.length ? grid( data ) : null,
@@ -252,7 +252,7 @@
 		}
 
 		function tell( type, ...content ) {
-			message.className = 'helferblock-message helferblock-message-' + type;
+			message.className = 'helfer-anmeldung-message helfer-anmeldung-message-' + type;
 			message.replaceChildren( ...content );
 			message.hidden = false;
 			message.focus( { preventScroll: true } );
@@ -261,7 +261,7 @@
 
 		async function post() {
 			const body = new URLSearchParams( new FormData( form ) );
-			body.set( 'action', 'helferblock_signup' );
+			body.set( 'action', 'helfer_anmeldung_signup' );
 			body.set( 'nonce', nonce );
 			body.set( 'attempt', attempt );
 			chosen.forEach( ( service, id ) => body.append( 'services[]', id ) );
@@ -303,17 +303,17 @@
 			refresh();
 		}
 
-		fetch( url + '?action=helferblock_status', { credentials: 'same-origin', cache: 'no-store' } )
+		fetch( url + '?action=helfer_anmeldung_status', { credentials: 'same-origin', cache: 'no-store' } )
 			.then( ( response ) => response.json() )
 			.then( ( answer ) => {
 				show( answer.data );
 				root.replaceChildren( offers, form, message );
 			} )
-			.catch( () => root.replaceChildren( h( 'p', { class: 'helferblock-closed' }, labels.loadFailed ) ) );
+			.catch( () => root.replaceChildren( h( 'p', { class: 'helfer-anmeldung-closed' }, labels.loadFailed ) ) );
 	}
 
 	function startAll() {
-		document.querySelectorAll( '.helferblock[data-helferblock]' ).forEach( start );
+		document.querySelectorAll( '.helfer-anmeldung[data-helfer-anmeldung]' ).forEach( start );
 	}
 
 	if ( document.readyState === 'loading' ) {

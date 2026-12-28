@@ -2,7 +2,7 @@
 /**
  * Excel-Export: Übersicht zum Ausdrucken und Liste aller Anmeldungen.
  *
- * @package Helferblock
+ * @package Helfer_Anmeldung
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -10,15 +10,15 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Zwei Wege: aus dem Backend, und wahlweise über einen geheimen Link für alle ohne WordPress-Zugang.
  */
-final class Helferblock_Export {
+final class Helfer_Anmeldung_Export {
 
 	/**
 	 * Hooks registrieren.
 	 */
 	public static function init() {
-		add_action( 'admin_post_helferblock_export', array( __CLASS__, 'from_admin' ) );
-		add_action( 'admin_post_helferblock_export_public', array( __CLASS__, 'from_link' ) );
-		add_action( 'admin_post_nopriv_helferblock_export_public', array( __CLASS__, 'from_link' ) );
+		add_action( 'admin_post_helfer_anmeldung_export', array( __CLASS__, 'from_admin' ) );
+		add_action( 'admin_post_helfer_anmeldung_export_public', array( __CLASS__, 'from_link' ) );
+		add_action( 'admin_post_nopriv_helfer_anmeldung_export_public', array( __CLASS__, 'from_link' ) );
 	}
 
 	/**
@@ -29,8 +29,8 @@ final class Helferblock_Export {
 	public static function link() {
 		return add_query_arg(
 			array(
-				'action' => 'helferblock_export_public',
-				'token'  => Helferblock_Settings::token(),
+				'action' => 'helfer_anmeldung_export_public',
+				'token'  => Helfer_Anmeldung_Settings::token(),
 			),
 			admin_url( 'admin-post.php' )
 		);
@@ -40,7 +40,7 @@ final class Helferblock_Export {
 	 * Export aus dem Backend.
 	 */
 	public static function from_admin() {
-		Helferblock_Admin::guard( 'helferblock_export' );
+		Helfer_Anmeldung_Admin::guard( 'helfer_anmeldung_export' );
 		self::send();
 	}
 
@@ -49,10 +49,10 @@ final class Helferblock_Export {
 	 */
 	public static function from_link() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput -- der geheime Schlüssel ersetzt die Nonce, line() bereinigt.
-		$given = Helferblock_Settings::line( wp_unslash( $_GET['token'] ?? '' ) );
-		$token = Helferblock_Settings::token();
+		$given = Helfer_Anmeldung_Settings::line( wp_unslash( $_GET['token'] ?? '' ) );
+		$token = Helfer_Anmeldung_Settings::token();
 		if ( '' === $token || ! hash_equals( $token, $given ) ) {
-			wp_die( esc_html__( 'Dieser Link gilt nicht mehr.', 'helferblock' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'Dieser Link gilt nicht mehr.', 'wp-helfer-anmeldung' ), '', array( 'response' => 403 ) );
 		}
 		self::send();
 	}
@@ -63,7 +63,7 @@ final class Helferblock_Export {
 	private static function send() {
 		$file = self::workbook()->build();
 		if ( false === $file ) {
-			wp_die( esc_html__( 'Die Excel-Datei ließ sich nicht erstellen.', 'helferblock' ), '', array( 'response' => 500 ) );
+			wp_die( esc_html__( 'Die Excel-Datei ließ sich nicht erstellen.', 'wp-helfer-anmeldung' ), '', array( 'response' => 500 ) );
 		}
 
 		while ( ob_get_level() && ob_end_clean() ) {
@@ -81,12 +81,12 @@ final class Helferblock_Export {
 	/**
 	 * Arbeitsmappe zusammenstellen.
 	 *
-	 * @return Helferblock_Xlsx
+	 * @return Helfer_Anmeldung_Xlsx
 	 */
 	private static function workbook() {
-		$settings = Helferblock_Settings::get();
-		$services = Helferblock_Services::all();
-		$rows     = Helferblock_Registrations::all();
+		$settings = Helfer_Anmeldung_Settings::get();
+		$services = Helfer_Anmeldung_Services::all();
+		$rows     = Helfer_Anmeldung_Registrations::all();
 		$names    = array();
 		$removed  = array();
 		foreach ( $rows as $row ) {
@@ -96,10 +96,10 @@ final class Helferblock_Export {
 			}
 		}
 
-		$book    = new Helferblock_Xlsx();
+		$book    = new Helfer_Anmeldung_Xlsx();
 		$columns = max( count( $settings['aufbau'] ), count( $settings['abbau'] ), count( $settings['time_slots'] ), 1 );
-		$book->add_sheet( __( 'Übersicht', 'helferblock' ), array_merge( self::overview( $settings, $names ), self::removed( $removed ) ), array_merge( array( 30 ), array_fill( 0, $columns, 26 ) ) );
-		$book->add_sheet( __( 'Alle Anmeldungen', 'helferblock' ), self::listing( $settings, $services, $rows ), array( 16, 14, 28, 16, 28, 32, 20, 18, 40 ), true );
+		$book->add_sheet( __( 'Übersicht', 'wp-helfer-anmeldung' ), array_merge( self::overview( $settings, $names ), self::removed( $removed ) ), array_merge( array( 30 ), array_fill( 0, $columns, 26 ) ) );
+		$book->add_sheet( __( 'Alle Anmeldungen', 'wp-helfer-anmeldung' ), self::listing( $settings, $services, $rows ), array( 16, 14, 28, 16, 28, 32, 20, 18, 40 ), true );
 		return $book;
 	}
 
@@ -117,7 +117,7 @@ final class Helferblock_Export {
 		);
 		$head  = array(
 			'bold'   => true,
-			'color'  => Helferblock_Settings::text_color( $settings['accent'] ),
+			'color'  => Helfer_Anmeldung_Settings::text_color( $settings['accent'] ),
 			'fill'   => $settings['accent'],
 			'border' => true,
 			'center' => true,
@@ -129,12 +129,12 @@ final class Helferblock_Export {
 			if ( ! $settings[ $type ] ) {
 				continue;
 			}
-			$rows[]  = array( array( Helferblock_Services::type_label( $type ), $title ) );
+			$rows[]  = array( array( Helfer_Anmeldung_Services::type_label( $type ), $title ) );
 			$line    = array( null );
 			$columns = array();
 			foreach ( $settings[ $type ] as $day ) {
-				$line[]    = array( Helferblock_Services::day_label( $day['date'] ) . ( '' !== $day['hint'] ? ' (' . $day['hint'] . ')' : '' ), $head );
-				$columns[] = $names[ Helferblock_Services::id( $type, $day['id'] ) ] ?? array();
+				$line[]    = array( Helfer_Anmeldung_Services::day_label( $day['date'] ) . ( '' !== $day['hint'] ? ' (' . $day['hint'] . ')' : '' ), $head );
+				$columns[] = $names[ Helfer_Anmeldung_Services::id( $type, $day['id'] ) ] ?? array();
 			}
 			$rows[] = $line;
 			$height = max( 1, max( array_map( 'count', $columns ) ) );
@@ -152,11 +152,11 @@ final class Helferblock_Export {
 			return $rows;
 		}
 
-		$date   = '' !== $settings['event_date'] ? ', ' . Helferblock_Services::day_label( $settings['event_date'], get_option( 'date_format' ) ) : '';
-		$rows[] = array( array( Helferblock_Settings::text( 'event' ) . $date, $title ) );
-		$line   = array( array( __( 'Bereich', 'helferblock' ), $head ) );
+		$date   = '' !== $settings['event_date'] ? ', ' . Helfer_Anmeldung_Services::day_label( $settings['event_date'], get_option( 'date_format' ) ) : '';
+		$rows[] = array( array( Helfer_Anmeldung_Settings::text( 'event' ) . $date, $title ) );
+		$line   = array( array( __( 'Bereich', 'wp-helfer-anmeldung' ), $head ) );
 		foreach ( $settings['time_slots'] as $slot ) {
-			$line[] = array( Helferblock_Services::slot_label( $slot['start'] . '-' . $slot['end'] ), $head );
+			$line[] = array( Helfer_Anmeldung_Services::slot_label( $slot['start'] . '-' . $slot['end'] ), $head );
 		}
 		$rows[] = $line;
 
@@ -168,10 +168,10 @@ final class Helferblock_Export {
 			$columns = array();
 			if ( '' !== $area['highlight'] ) {
 				$label['fill']  = $area['highlight'];
-				$label['color'] = Helferblock_Settings::text_color( $area['highlight'] );
+				$label['color'] = Helfer_Anmeldung_Settings::text_color( $area['highlight'] );
 			}
 			foreach ( $settings['time_slots'] as $slot ) {
-				$columns[] = $names[ Helferblock_Services::id( 'event', $slot['id'], $area['id'] ) ] ?? array();
+				$columns[] = $names[ Helfer_Anmeldung_Services::id( 'event', $slot['id'], $area['id'] ) ] ?? array();
 			}
 
 			$height = max( 1, $area['unlimited'] ? 0 : $area['helpers'], max( array_map( 'count', $columns ) ) );
@@ -208,12 +208,12 @@ final class Helferblock_Export {
 		);
 		if ( $area['unlimited'] ) {
 			/* translators: %d: Zahl der Anmeldungen */
-			return array( sprintf( __( '%d angemeldet', 'helferblock' ), $count ), $style );
+			return array( sprintf( __( '%d angemeldet', 'wp-helfer-anmeldung' ), $count ), $style );
 		}
 		$missing       = $area['helpers'] - $count;
 		$style['fill'] = $missing <= 0 ? '#cdebd8' : ( 1 === $missing ? '#fdf0c4' : '#f7d4d4' );
 		/* translators: 1: Zahl der Anmeldungen, 2: Zahl der Plätze */
-		return array( sprintf( __( '%1$d von %2$d besetzt', 'helferblock' ), $count, $area['helpers'] ), $style );
+		return array( sprintf( __( '%1$d von %2$d besetzt', 'wp-helfer-anmeldung' ), $count, $area['helpers'] ), $style );
 	}
 
 	/**
@@ -231,7 +231,7 @@ final class Helferblock_Export {
 			'size' => 14,
 		);
 		$cell  = array( 'border' => true );
-		$list  = array( array(), array( array( __( 'Nicht mehr in den Einstellungen', 'helferblock' ), $title ) ) );
+		$list  = array( array(), array( array( __( 'Nicht mehr in den Einstellungen', 'wp-helfer-anmeldung' ), $title ) ) );
 		foreach ( $rows as $row ) {
 			$list[] = array( array( $row['name'], $cell ), array( $row['label'], $cell ) );
 		}
@@ -249,14 +249,14 @@ final class Helferblock_Export {
 	private static function listing( array $settings, array $services, array $rows ) {
 		$head    = array(
 			'bold'   => true,
-			'color'  => Helferblock_Settings::text_color( $settings['accent'] ),
+			'color'  => Helfer_Anmeldung_Settings::text_color( $settings['accent'] ),
 			'fill'   => $settings['accent'],
 			'border' => true,
 		);
 		$cell    = array( 'border' => true );
 		$list    = array( array() );
-		$doubles = Helferblock_Registrations::doubles( $rows );
-		foreach ( array( __( 'Art', 'helferblock' ), __( 'Datum', 'helferblock' ), __( 'Bereich', 'helferblock' ), __( 'Zeit', 'helferblock' ), __( 'Name', 'helferblock' ), __( 'E-Mail', 'helferblock' ), __( 'Telefon', 'helferblock' ), __( 'Angemeldet am', 'helferblock' ), __( 'Hinweis', 'helferblock' ) ) as $label ) {
+		$doubles = Helfer_Anmeldung_Registrations::doubles( $rows );
+		foreach ( array( __( 'Art', 'wp-helfer-anmeldung' ), __( 'Datum', 'wp-helfer-anmeldung' ), __( 'Bereich', 'wp-helfer-anmeldung' ), __( 'Zeit', 'wp-helfer-anmeldung' ), __( 'Name', 'wp-helfer-anmeldung' ), __( 'E-Mail', 'wp-helfer-anmeldung' ), __( 'Telefon', 'wp-helfer-anmeldung' ), __( 'Angemeldet am', 'wp-helfer-anmeldung' ), __( 'Hinweis', 'wp-helfer-anmeldung' ) ) as $label ) {
 			$list[0][] = array( $label, $head );
 		}
 
@@ -264,16 +264,16 @@ final class Helferblock_Export {
 			$service = $services[ $row['service'] ] ?? null;
 			$hints   = array();
 			if ( ! $service ) {
-				$hints[] = __( 'steht nicht mehr in den Einstellungen', 'helferblock' );
+				$hints[] = __( 'steht nicht mehr in den Einstellungen', 'wp-helfer-anmeldung' );
 			}
 			if ( isset( $doubles[ $row['id'] ] ) ) {
-				$hints[] = __( 'Name steht zur selben Zeit mehrfach', 'helferblock' );
+				$hints[] = __( 'Name steht zur selben Zeit mehrfach', 'wp-helfer-anmeldung' );
 			}
 			$line = array();
 			foreach (
 				array(
-					Helferblock_Services::type_label( Helferblock_Services::type_of_row( $row ) ),
-					$service && '' !== $service['date'] ? Helferblock_Services::day_label( $service['date'], 'd.m.Y' ) : '',
+					Helfer_Anmeldung_Services::type_label( Helfer_Anmeldung_Services::type_of_row( $row ) ),
+					$service && '' !== $service['date'] ? Helfer_Anmeldung_Services::day_label( $service['date'], 'd.m.Y' ) : '',
 					$service ? $service['area'] : $row['label'],
 					$service ? $service['slot'] . $service['hint'] : '',
 					$row['name'],

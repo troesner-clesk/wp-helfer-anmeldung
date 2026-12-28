@@ -1,69 +1,69 @@
-.helferblock-inline {
+.helfer-anmeldung-inline {
 	display: inline-block;
 	margin: 0 8px 0 0;
 }
 
-.helferblock-overview {
+.helfer-anmeldung-overview {
 	margin: 16px 0 8px;
 	max-width: 900px;
 	width: auto;
 }
 
-.helferblock-overview th,
-.helferblock-overview td {
+.helfer-anmeldung-overview th,
+.helfer-anmeldung-overview td {
 	padding: 8px 14px;
 	vertical-align: middle;
 }
 
-.helferblock-overview tbody th {
+.helfer-anmeldung-overview tbody th {
 	font-weight: 600;
 }
 
-.helferblock-overview td {
+.helfer-anmeldung-overview td {
 	border-left: 1px solid #fff;
 	text-align: center;
 }
 
-.helferblock-full {
+.helfer-anmeldung-full {
 	background: #cdebd8;
 }
 
-.helferblock-last {
+.helfer-anmeldung-last {
 	background: #fdf0c4;
 }
 
-.helferblock-missing {
+.helfer-anmeldung-missing {
 	background: #f7d4d4;
 }
 
-.helferblock-list {
+.helfer-anmeldung-list {
 	margin-top: 16px;
 }
 
-.helferblock-list td {
+.helfer-anmeldung-list td {
 	vertical-align: middle;
 }
 
-.helferblock-hint {
+.helfer-anmeldung-hint {
 	color: #8a4b00;
 	display: block;
 	font-size: 12px;
 }
 
-.wp-core-ui .helferblock-danger {
+.wp-core-ui .helfer-anmeldung-danger {
 	border-color: #b32d2e;
 	color: #b32d2e;
 }
 
-.helferblock-settings {
+.helfer-anmeldung-settings {
 	max-width: 900px;
 }
 
-.helferblock-settings h2 {
+.helfer-anmeldung-settings h2 {
 	margin-top: 2em;
 }
 
-.helferblock-row {
+.helfer-anmeldung-row {
 	align-items: center;
 	background: #fff;
 	border: 1px solid #dcdcde;
@@ -74,36 +74,36 @@
 	padding: 8px 12px;
 }
 
-.helferblock-row label {
+.helfer-anmeldung-row label {
 	align-items: center;
 	display: inline-flex;
 	gap: 6px;
 }
 
-.helferblock-row input {
+.helfer-anmeldung-row input {
 	margin: 0;
 }
 
-.helferblock-row .helferblock-wide {
+.helfer-anmeldung-row .helfer-anmeldung-wide {
 	flex: 1 1 200px;
 }
 
-.helferblock-row .helferblock-full-width {
+.helfer-anmeldung-row .helfer-anmeldung-full-width {
 	flex: 1 1 60%;
 }
 
-.helferblock-row .helferblock-hex {
+.helfer-anmeldung-row .helfer-anmeldung-hex {
 	font-family: monospace;
 	width: 90px;
 }
 
-.helferblock-row input[type="color"] {
+.helfer-anmeldung-row input[type="color"] {
 	height: 30px;
 	padding: 2px;
 	width: 40px;
 }
 
-.wp-core-ui .helferblock-remove {
+.wp-core-ui .helfer-anmeldung-remove {
 	color: #b32d2e;
 	margin-left: auto;
 }

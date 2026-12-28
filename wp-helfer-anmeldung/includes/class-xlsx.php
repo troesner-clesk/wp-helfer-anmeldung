@@ -2,7 +2,7 @@
 /**
  * Kleiner Schreiber für Excel-Dateien (Office Open XML).
  *
- * @package Helferblock
+ * @package Helfer_Anmeldung
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * Jede Zelle ist ausdrücklich als Text gespeichert. Ein Name wie „=HYPERLINK(…)“ wird deshalb nie als Formel ausgeführt.
  */
-final class Helferblock_Xlsx {
+final class Helfer_Anmeldung_Xlsx {
 
 	/**
 	 * Tabellenblätter: Name und XML.
@@ -211,7 +211,7 @@ final class Helferblock_Xlsx {
 	 */
 	private static function zip( array $files ) {
 		require_once ABSPATH . 'wp-admin/includes/file.php';
-		$path = wp_tempnam( 'helferblock' );
+		$path = wp_tempnam( 'helfer-anmeldung' );
 		try {
 			if ( class_exists( 'ZipArchive' ) ) {
 				$zip = new ZipArchive();
