@@ -1,0 +1,29 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/helfen/",
+	"preferredVersions": { "php": "8.3", "wp": "latest" },
+	"login": true,
+	"steps": [
+		{ "step": "setSiteLanguage", "language": "de_DE" },
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "git:directory",
+				"url": "https://github.com/troesner-clesk/plugin-tag-der-offenen-tuer",
+				"ref": "main",
+				"refType": "branch",
+				"path": "tdot-helfer"
+			},
+			"options": { "activate": true, "targetFolderName": "tdot-helfer" }
+		},
+		{
+			"step": "writeFile",
+			"path": "/tmp/seed.php",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/troesner-clesk/plugin-tag-der-offenen-tuer/main/scripts/demo/seed.php"
+			}
+		},
+		{ "step": "runPHP", "code": "<?php require '/tmp/seed.php';" }
+	]
+}
