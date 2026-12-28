@@ -2,7 +2,7 @@
 /**
  * Benachrichtigung der Organisation über neue Anmeldungen.
  *
- * @package TDOT_Helfer
+ * @package Helferblock
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
  * „Antworten“ geht an die angemeldete Person. Deshalb darf in der Mail nichts stehen, was sie nicht sehen soll, vor allem
  * nicht der geheime Excel-Link.
  */
-final class TDOT_Mail {
+final class Helferblock_Mail {
 
 	/**
 	 * Empfänger benachrichtigen.
@@ -23,7 +23,7 @@ final class TDOT_Mail {
 	 * @param bool  $double   Der Name steht gleichzeitig schon in einer anderen Anmeldung.
 	 */
 	public static function notify( array $person, array $services, $double ) {
-		$recipients = TDOT_Settings::recipients();
+		$recipients = Helferblock_Settings::recipients();
 		if ( ! $recipients ) {
 			return;
 		}
@@ -32,11 +32,11 @@ final class TDOT_Mail {
 		$count   = count( $services );
 		$subject = sprintf(
 			/* translators: 1: Name der Website, 2: Name der Person, 3: Zahl der Dienste, etwa „3 Dienste“ */
-			__( '[%1$s] Neue Helfer-Anmeldung: %2$s (%3$s)', 'tdot-helfer' ),
+			__( '[%1$s] Neue Helfer-Anmeldung: %2$s (%3$s)', 'helferblock' ),
 			$site,
 			$person['name'],
 			/* translators: %d: Zahl der Dienste */
-			sprintf( _n( '%d Dienst', '%d Dienste', $count, 'tdot-helfer' ), $count )
+			sprintf( _n( '%d Dienst', '%d Dienste', $count, 'helferblock' ), $count )
 		);
 
 		$headers = array( 'Content-Type: text/html; charset=UTF-8' );
@@ -62,29 +62,29 @@ final class TDOT_Mail {
 	private static function body( array $person, array $services, $double, $site ) {
 		// Unsichtbares Trennzeichen nach einem Punkt mitten im Wort, sonst machen Mailprogramme aus „beispiel.example“ einen Link.
 		$name = preg_replace( '/\.(?=\S)/u', ".\u{200C}", $person['name'] );
-		$html = '<h2>' . esc_html__( 'Neue Helfer-Anmeldung', 'tdot-helfer' ) . '</h2>';
+		$html = '<h2>' . esc_html__( 'Neue Helfer-Anmeldung', 'helferblock' ) . '</h2>';
 
-		$html .= '<p><strong>' . esc_html__( 'Name:', 'tdot-helfer' ) . '</strong> ' . esc_html( $name );
+		$html .= '<p><strong>' . esc_html__( 'Name:', 'helferblock' ) . '</strong> ' . esc_html( $name );
 		if ( '' !== $person['email'] ) {
-			$html .= '<br><strong>' . esc_html__( 'E-Mail:', 'tdot-helfer' ) . '</strong> <a href="' . esc_url( 'mailto:' . $person['email'] ) . '">' . esc_html( $person['email'] ) . '</a>';
+			$html .= '<br><strong>' . esc_html__( 'E-Mail:', 'helferblock' ) . '</strong> <a href="' . esc_url( 'mailto:' . $person['email'] ) . '">' . esc_html( $person['email'] ) . '</a>';
 		}
 		if ( '' !== $person['phone'] ) {
-			$html .= '<br><strong>' . esc_html__( 'Telefon:', 'tdot-helfer' ) . '</strong> ' . esc_html( $person['phone'] );
+			$html .= '<br><strong>' . esc_html__( 'Telefon:', 'helferblock' ) . '</strong> ' . esc_html( $person['phone'] );
 		}
 		$html .= '</p><ul>';
 		foreach ( $services as $service ) {
-			$html .= '<li>' . esc_html( TDOT_Services::label( $service ) ) . '</li>';
+			$html .= '<li>' . esc_html( Helferblock_Services::label( $service ) ) . '</li>';
 		}
 		$html .= '</ul>';
 
 		if ( $double ) {
-			$html .= '<p><strong>' . esc_html__( 'Bitte prüfen:', 'tdot-helfer' ) . '</strong> ' . esc_html__( 'Unter diesem Namen gibt es zur selben Zeit schon eine andere Anmeldung.', 'tdot-helfer' ) . '</p>';
+			$html .= '<p><strong>' . esc_html__( 'Bitte prüfen:', 'helferblock' ) . '</strong> ' . esc_html__( 'Unter diesem Namen gibt es zur selben Zeit schon eine andere Anmeldung.', 'helferblock' ) . '</p>';
 		}
 
-		$links = array( admin_url( 'admin.php?page=tdot-helfer' ) => __( 'Alle Anmeldungen im Backend', 'tdot-helfer' ) );
-		foreach ( TDOT_Settings::get()['pages'] as $page ) {
+		$links = array( admin_url( 'admin.php?page=helferblock' ) => __( 'Alle Anmeldungen im Backend', 'helferblock' ) );
+		foreach ( Helferblock_Settings::get()['pages'] as $page ) {
 			/* translators: %s: Adresse der Seite */
-			$links[ $page ] = sprintf( __( 'Seite mit der Anmeldung: %s', 'tdot-helfer' ), $page );
+			$links[ $page ] = sprintf( __( 'Seite mit der Anmeldung: %s', 'helferblock' ), $page );
 		}
 		$html .= '<ul>';
 		foreach ( $links as $url => $label ) {
@@ -93,6 +93,6 @@ final class TDOT_Mail {
 		$html .= '</ul>';
 
 		/* translators: %s: Name der Website */
-		return $html . '<p><small>' . esc_html( sprintf( __( 'Automatische Nachricht von %s.', 'tdot-helfer' ), $site ) ) . '</small></p>';
+		return $html . '<p><small>' . esc_html( sprintf( __( 'Automatische Nachricht von %s.', 'helferblock' ), $site ) ) . '</small></p>';
 	}
 }

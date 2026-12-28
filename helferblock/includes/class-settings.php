@@ -2,7 +2,7 @@
 /**
  * Einstellungen: Vorgaben, Lesen, Bereinigen.
  *
- * @package TDOT_Helfer
+ * @package Helferblock
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -13,14 +13,14 @@ defined( 'ABSPATH' ) || exit;
  * Zeitslots, Bereiche und Tage haben eine feste Kennung (id). Daran hängen die Anmeldungen, deshalb lassen sich Namen,
  * Uhrzeiten und Tage jederzeit ändern. Gespeichert wird reiner Text, maskiert wird erst bei der Ausgabe.
  */
-final class TDOT_Settings {
+final class Helferblock_Settings {
 
-	const OPTION = 'tdot_helfer_settings';
+	const OPTION = 'helferblock_settings';
 
 	/**
 	 * Schlüssel für den geheimen Excel-Link. Fehlt er, gibt es den Link nicht.
 	 */
-	const TOKEN_OPTION = 'tdot_helfer_export_token';
+	const TOKEN_OPTION = 'helferblock_export_token';
 
 	const ACCENT = '#0f766e';
 
@@ -64,10 +64,10 @@ final class TDOT_Settings {
 				array(
 					'time_slots' => array( $slot( '10:00', '12:00' ), $slot( '12:00', '14:00' ), $slot( '14:00', '16:00' ) ),
 					'areas'      => array(
-						$area( __( 'Empfang', 'tdot-helfer' ), 2, false ),
-						$area( __( 'Getränke', 'tdot-helfer' ), 3, false ),
-						$area( __( 'Kaffee und Kuchen', 'tdot-helfer' ), 3, false ),
-						$area( __( 'Springer', 'tdot-helfer' ), 1, true ),
+						$area( __( 'Empfang', 'helferblock' ), 2, false ),
+						$area( __( 'Getränke', 'helferblock' ), 3, false ),
+						$area( __( 'Kaffee und Kuchen', 'helferblock' ), 3, false ),
+						$area( __( 'Springer', 'helferblock' ), 1, true ),
 					),
 					'recipients' => get_option( 'admin_email', '' ),
 				)
@@ -117,12 +117,12 @@ final class TDOT_Settings {
 	 */
 	public static function text_defaults() {
 		return array(
-			'aufbau'  => __( 'Kannst du uns beim Aufbau helfen?', 'tdot-helfer' ),
-			'abbau'   => __( 'Kannst du uns beim Abbau helfen?', 'tdot-helfer' ),
-			'event'   => __( 'Tag der offenen Tür', 'tdot-helfer' ),
-			'form'    => __( 'Anmeldung', 'tdot-helfer' ),
-			'success' => __( 'Deine Anmeldung ist angekommen. Wir freuen uns auf dich!', 'tdot-helfer' ),
-			'closed'  => __( 'Die Anmeldung ist geschlossen.', 'tdot-helfer' ),
+			'aufbau'  => __( 'Kannst du uns beim Aufbau helfen?', 'helferblock' ),
+			'abbau'   => __( 'Kannst du uns beim Abbau helfen?', 'helferblock' ),
+			'event'   => __( 'Tag der offenen Tür', 'helferblock' ),
+			'form'    => __( 'Anmeldung', 'helferblock' ),
+			'success' => __( 'Deine Anmeldung ist angekommen. Wir freuen uns auf dich!', 'helferblock' ),
+			'closed'  => __( 'Die Anmeldung ist geschlossen.', 'helferblock' ),
 		);
 	}
 

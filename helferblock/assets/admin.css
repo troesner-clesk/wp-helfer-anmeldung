@@ -1,69 +1,69 @@
-.tdot-inline {
+.helferblock-inline {
 	display: inline-block;
 	margin: 0 8px 0 0;
 }
 
-.tdot-overview {
+.helferblock-overview {
 	margin: 16px 0 8px;
 	max-width: 900px;
 	width: auto;
 }
 
-.tdot-overview th,
-.tdot-overview td {
+.helferblock-overview th,
+.helferblock-overview td {
 	padding: 8px 14px;
 	vertical-align: middle;
 }
 
-.tdot-overview tbody th {
+.helferblock-overview tbody th {
 	font-weight: 600;
 }
 
-.tdot-overview td {
+.helferblock-overview td {
 	border-left: 1px solid #fff;
 	text-align: center;
 }
 
-.tdot-full {
+.helferblock-full {
 	background: #cdebd8;
 }
 
-.tdot-last {
+.helferblock-last {
 	background: #fdf0c4;
 }
 
-.tdot-missing {
+.helferblock-missing {
 	background: #f7d4d4;
 }
 
-.tdot-list {
+.helferblock-list {
 	margin-top: 16px;
 }
 
-.tdot-list td {
+.helferblock-list td {
 	vertical-align: middle;
 }
 
-.tdot-hint {
+.helferblock-hint {
 	color: #8a4b00;
 	display: block;
 	font-size: 12px;
 }
 
-.wp-core-ui .tdot-danger {
+.wp-core-ui .helferblock-danger {
 	border-color: #b32d2e;
 	color: #b32d2e;
 }
 
-.tdot-settings {
+.helferblock-settings {
 	max-width: 900px;
 }
 
-.tdot-settings h2 {
+.helferblock-settings h2 {
 	margin-top: 2em;
 }
 
-.tdot-row {
+.helferblock-row {
 	align-items: center;
 	background: #fff;
 	border: 1px solid #dcdcde;
@@ -74,36 +74,36 @@
 	padding: 8px 12px;
 }
 
-.tdot-row label {
+.helferblock-row label {
 	align-items: center;
 	display: inline-flex;
 	gap: 6px;
 }
 
-.tdot-row input {
+.helferblock-row input {
 	margin: 0;
 }
 
-.tdot-row .tdot-wide {
+.helferblock-row .helferblock-wide {
 	flex: 1 1 200px;
 }
 
-.tdot-row .tdot-full-width {
+.helferblock-row .helferblock-full-width {
 	flex: 1 1 60%;
 }
 
-.tdot-row .tdot-hex {
+.helferblock-row .helferblock-hex {
 	font-family: monospace;
 	width: 90px;
 }
 
-.tdot-row input[type="color"] {
+.helferblock-row input[type="color"] {
 	height: 30px;
 	padding: 2px;
 	width: 40px;
 }
 
-.wp-core-ui .tdot-remove {
+.wp-core-ui .helferblock-remove {
 	color: #b32d2e;
 	margin-left: auto;
 }

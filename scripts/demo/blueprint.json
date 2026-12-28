@@ -9,19 +9,19 @@
 			"step": "installPlugin",
 			"pluginData": {
 				"resource": "git:directory",
-				"url": "https://github.com/troesner-clesk/plugin-tag-der-offenen-tuer",
+				"url": "https://github.com/troesner-clesk/wp-helferblock",
 				"ref": "main",
 				"refType": "branch",
-				"path": "tdot-helfer"
+				"path": "helferblock"
 			},
-			"options": { "activate": true, "targetFolderName": "tdot-helfer" }
+			"options": { "activate": true, "targetFolderName": "helferblock" }
 		},
 		{
 			"step": "writeFile",
 			"path": "/tmp/seed.php",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/troesner-clesk/plugin-tag-der-offenen-tuer/main/scripts/demo/seed.php"
+				"url": "https://raw.githubusercontent.com/troesner-clesk/wp-helferblock/main/scripts/demo/seed.php"
 			}
 		},
 		{ "step": "runPHP", "code": "<?php require '/tmp/seed.php';" }

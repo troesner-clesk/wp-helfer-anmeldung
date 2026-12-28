@@ -1,14 +1,14 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "tdot/helfer",
-	"version": "1.0.0",
+	"name": "helferblock/anmeldung",
+	"version": "1.1.0",
 	"title": "Helfer-Anmeldung",
 	"category": "widgets",
 	"icon": "groups",
 	"description": "Zeigt Aufbau, Abbau und die Bereiche des Veranstaltungstags mit freien Plätzen und nimmt Anmeldungen entgegen.",
-	"keywords": [ "helfer", "tag der offenen tür", "schichtplan", "dienste", "anmeldung" ],
-	"textdomain": "tdot-helfer",
+	"keywords": [ "helferblock", "schichtplan", "dienste", "fest", "veranstaltung", "tag der offenen tür" ],
+	"textdomain": "helferblock",
 	"supports": {
 		"align": [ "wide", "full" ],
 		"anchor": true,

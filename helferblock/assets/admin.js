@@ -15,7 +15,7 @@
 	}
 
 	document.addEventListener( 'click', ( event ) => {
-		const add = event.target.closest( '[data-tdot-add]' );
+		const add = event.target.closest( '[data-helferblock-add]' );
 		if ( add ) {
 			const template = add.parentElement.previousElementSibling;
 			const row = document.importNode( template.content, true ).firstElementChild;
@@ -28,29 +28,29 @@
 			return;
 		}
 
-		const remove = event.target.closest( '[data-tdot-remove]' );
-		if ( remove && confirmed( remove.dataset.tdotRemove ) ) {
-			remove.closest( '.tdot-row' ).remove();
+		const remove = event.target.closest( '[data-helferblock-remove]' );
+		if ( remove && confirmed( remove.dataset.helferblockRemove ) ) {
+			remove.closest( '.helferblock-row' ).remove();
 		}
 	} );
 
 	document.addEventListener( 'input', ( event ) => {
-		const row = event.target.closest( '.tdot-row' );
+		const row = event.target.closest( '.helferblock-row' );
 		if ( ! row ) {
 			return;
 		}
 
-		const end = row.querySelector( '[data-tdot-same]' );
+		const end = row.querySelector( '[data-helferblock-same]' );
 		if ( end ) {
 			const start = row.querySelector( '[type="time"]' );
-			end.setCustomValidity( end.value && end.value === start.value ? end.dataset.tdotSame : '' );
+			end.setCustomValidity( end.value && end.value === start.value ? end.dataset.helferblockSame : '' );
 			return;
 		}
 
 		// Farbfeld und Hex-Wert gehören zusammen. Leerer Hex-Wert heißt: keine Farbe.
 		if ( event.target.type === 'color' ) {
-			row.querySelector( '.tdot-hex' ).value = event.target.value;
-		} else if ( event.target.classList.contains( 'tdot-hex' ) ) {
+			row.querySelector( '.helferblock-hex' ).value = event.target.value;
+		} else if ( event.target.classList.contains( 'helferblock-hex' ) ) {
 			row.querySelector( '[type="color"]' ).value = /^#[0-9a-f]{6}$/i.test( event.target.value ) ? event.target.value : '#ffffff';
 		}
 	} );

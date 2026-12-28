@@ -1,12 +1,12 @@
-# Tag der offenen Tür: Helfer
+# Helferblock
 
-WordPress-Plugin, mit dem sich Helfer für einen Tag der offenen Tür, ein Schulfest oder ein Vereinsfest selbst eintragen. Die Organisation legt Tage, Zeitslots und Bereiche fest, das Formular zeigt freie Plätze, und im Backend steht jederzeit, wo noch jemand fehlt.
+WordPress-Plugin, mit dem sich Helfer für Feste und Veranstaltungen selbst eintragen, vom Tag der offenen Tür über Schul- und Vereinsfest bis zum Turnier. Die Organisation legt Tage, Zeitslots und Bereiche fest, das Formular zeigt freie Plätze, und im Backend steht jederzeit, wo noch jemand fehlt.
 
 ![Formular mit Aufbautagen, Bereichen, Zeitslots und Anmeldung](docs/screenshots/formular.png)
 
 Nutzen, anpassen und weitergeben ist ausdrücklich erwünscht. Alle Bilder zeigen erfundene Daten aus der Demo.
 
-[**Im Browser ausprobieren**](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/troesner-clesk/plugin-tag-der-offenen-tuer/main/scripts/demo/blueprint.json) (WordPress Playground, nichts zu installieren) oder [**Plugin herunterladen**](https://github.com/troesner-clesk/plugin-tag-der-offenen-tuer/releases/latest/download/tdot-helfer.zip)
+[**Im Browser ausprobieren**](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/troesner-clesk/wp-helferblock/main/scripts/demo/blueprint.json) (WordPress Playground, nichts zu installieren) oder [**Plugin herunterladen**](https://github.com/troesner-clesk/wp-helferblock/releases/latest/download/helferblock.zip)
 
 ## Funktionen
 
@@ -26,10 +26,10 @@ Nutzen, anpassen und weitergeben ist ausdrücklich erwünscht. Alle Bilder zeige
 
 ## Installation
 
-1. [tdot-helfer.zip](https://github.com/troesner-clesk/plugin-tag-der-offenen-tuer/releases/latest/download/tdot-helfer.zip) herunterladen.
+1. [helferblock.zip](https://github.com/troesner-clesk/wp-helferblock/releases/latest/download/helferblock.zip) herunterladen.
 2. In WordPress unter Plugins → Plugin hinzufügen → Plugin hochladen die Datei auswählen, installieren und aktivieren.
 3. Unter Helfer → Einstellungen Datum, Zeitslots, Bereiche, Aufbau und Abbau eintragen. Ein paar Beispiele stehen schon da.
-4. Auf einer Seite den Block „Helfer-Anmeldung“ einfügen, ohne Block-Editor den Shortcode `[tdot_helfer]`.
+4. Auf einer Seite den Block „Helfer-Anmeldung“ einfügen, ohne Block-Editor den Shortcode `[helferblock]`.
 5. Wenn alles stimmt, in den Einstellungen „Anmeldung ist geöffnet“ ankreuzen. Vorher zeigt die Seite nur, dass die Anmeldung geschlossen ist.
 
 Für ein Update die neue Datei genauso hochladen, WordPress ersetzt dann die alte Version. Anmeldungen und Einstellungen bleiben erhalten.
@@ -58,53 +58,53 @@ Voraussetzungen: WordPress 6.3 und PHP 7.4 oder neuer. Für die Benachrichtigung
 - Beim Löschen des Plugins werden alle Anmeldungen und Einstellungen entfernt, beim Deaktivieren nicht.
 - Es werden keine Daten an Dritte übertragen und keine fremden Skripte geladen.
 
-Sicherheitslücke gefunden? Bitte nicht als öffentliches Issue, sondern über [Security → Report a vulnerability](https://github.com/troesner-clesk/plugin-tag-der-offenen-tuer/security/advisories/new) melden.
+Sicherheitslücke gefunden? Bitte nicht als öffentliches Issue, sondern über [Security → Report a vulnerability](https://github.com/troesner-clesk/wp-helferblock/security/advisories/new) melden.
 
 ## Anpassen
 
 Farben und Rundung lassen sich im Theme überschreiben:
 
 ```css
-.tdot-helfer {
-	--tdot-line: #d0d0d0;               /* Linien */
-	--tdot-soft: rgba(0, 0, 0, 0.05);   /* zarte Flächen */
-	--tdot-radius: 0;                   /* Rundung der Ecken */
+.helferblock {
+	--helferblock-line: #d0d0d0;               /* Linien */
+	--helferblock-soft: rgba(0, 0, 0, 0.05);   /* zarte Flächen */
+	--helferblock-radius: 0;                   /* Rundung der Ecken */
 }
 ```
 
 | Filter | Wofür | Vorgabe |
 |---|---|---|
-| `tdot_capability` | Recht für Anmeldungen und Einstellungen, etwa `edit_pages` für Redakteure | `manage_options` |
-| `tdot_rate_limit` | Versuche je Anschluss in zehn Minuten, `0` schaltet die Begrenzung ab | `30` |
-| `tdot_client_ip` | IP-Adresse des Besuchers, falls der Server hinter einem Proxy nur dessen Adresse sieht | `REMOTE_ADDR` |
+| `helferblock_capability` | Recht für Anmeldungen und Einstellungen, etwa `edit_pages` für Redakteure | `manage_options` |
+| `helferblock_rate_limit` | Versuche je Anschluss in zehn Minuten, `0` schaltet die Begrenzung ab | `30` |
+| `helferblock_client_ip` | IP-Adresse des Besuchers, falls der Server hinter einem Proxy nur dessen Adresse sieht | `REMOTE_ADDR` |
 
 ```php
 // Beispiel: Redakteure dürfen die Anmeldungen verwalten.
-add_filter( 'tdot_capability', fn() => 'edit_pages' );
+add_filter( 'helferblock_capability', fn() => 'edit_pages' );
 ```
 
 ## Entwicklung
 
-Kein Build-Schritt: Was in `tdot-helfer/` liegt, läuft so in WordPress.
+Kein Build-Schritt: Was in `helferblock/` liegt, läuft so in WordPress.
 
 | Datei | Inhalt |
 |---|---|
 | `includes/class-services.php` | Welche Dienste es laut Einstellungen gibt, mit Kennung, Plätzen und Überschneidung |
-| `includes/class-registrations.php` | Tabelle `{prefix}tdot_helfer`, Speichern unter Sperre, Zählen, Löschen |
-| `includes/class-signup.php` | Öffentliche Schnittstelle über `admin-ajax.php` (`tdot_status`, `tdot_signup`) |
+| `includes/class-registrations.php` | Tabelle `{prefix}helferblock`, Speichern unter Sperre, Zählen, Löschen |
+| `includes/class-signup.php` | Öffentliche Schnittstelle über `admin-ajax.php` (`helferblock_status`, `helferblock_signup`) |
 | `includes/class-export.php`, `class-xlsx.php` | Excel-Datei |
 | `includes/class-admin.php`, `class-settings.php` | Backend und Einstellungen |
-| `blocks/helfer/` | Block, Formular (`view.js`) und Stile |
+| `blocks/anmeldung/` | Block, Formular (`view.js`) und Stile |
 
 ```bash
 # WordPress mit aktiviertem Plugin starten und im Browser öffnen (Node.js nötig, kein Docker)
-npx @wp-playground/cli@latest start --path=./tdot-helfer
+npx @wp-playground/cli@latest start --path=./helferblock
 
-# Installationsdatei bauen: dist/tdot-helfer.zip
+# Installationsdatei bauen: dist/helferblock.zip
 bash scripts/build-zip.sh
 ```
 
-Fehler und Ideen gern als [Issue](https://github.com/troesner-clesk/plugin-tag-der-offenen-tuer/issues), Änderungen als Pull Request.
+Fehler und Ideen gern als [Issue](https://github.com/troesner-clesk/wp-helferblock/issues), Änderungen als Pull Request.
 
 ## Haftung
 

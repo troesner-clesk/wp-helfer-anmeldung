@@ -2,7 +2,7 @@
 /**
  * Dienste: alles, wofür man sich laut Einstellungen anmelden kann.
  *
- * @package TDOT_Helfer
+ * @package Helferblock
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * Uhrzeit oder Bereich, gilt die Auswahl einer noch offenen Seite nicht mehr. So meldet sich niemand für etwas anderes an
  * als angezeigt.
  */
-final class TDOT_Services {
+final class Helferblock_Services {
 
 	/**
 	 * Alle Dienste in zeitlicher Reihenfolge, Kennung => Angaben.
@@ -24,7 +24,7 @@ final class TDOT_Services {
 	 * @return array
 	 */
 	public static function all() {
-		$settings = TDOT_Settings::get();
+		$settings = Helferblock_Settings::get();
 		$events   = array();
 		foreach ( $settings['time_slots'] as $slot ) {
 			foreach ( $settings['areas'] as $area ) {
@@ -112,9 +112,9 @@ final class TDOT_Services {
 	 */
 	public static function type_label( $type ) {
 		$labels = array(
-			'aufbau' => __( 'Aufbau', 'tdot-helfer' ),
-			'abbau'  => __( 'Abbau', 'tdot-helfer' ),
-			'event'  => __( 'Veranstaltung', 'tdot-helfer' ),
+			'aufbau' => __( 'Aufbau', 'helferblock' ),
+			'abbau'  => __( 'Abbau', 'helferblock' ),
+			'event'  => __( 'Veranstaltung', 'helferblock' ),
 		);
 		return $labels[ $type ] ?? $type;
 	}
@@ -127,7 +127,7 @@ final class TDOT_Services {
 	 */
 	public static function slot_label( $slot ) {
 		/* translators: %s: Zeitraum, etwa „10:00 – 12:00“ */
-		return sprintf( __( '%s Uhr', 'tdot-helfer' ), str_replace( '-', ' – ', $slot ) );
+		return sprintf( __( '%s Uhr', 'helferblock' ), str_replace( '-', ' – ', $slot ) );
 	}
 
 	/**
@@ -139,7 +139,7 @@ final class TDOT_Services {
 	 */
 	public static function day_label( $date, $format = '' ) {
 		$day = date_create_immutable_from_format( '!Y-m-d', $date, wp_timezone() );
-		return $day ? wp_date( '' !== $format ? $format : _x( 'l, d.m.', 'Datumsformat', 'tdot-helfer' ), $day->getTimestamp() ) : $date;
+		return $day ? wp_date( '' !== $format ? $format : _x( 'l, d.m.', 'Datumsformat', 'helferblock' ), $day->getTimestamp() ) : $date;
 	}
 
 	/**

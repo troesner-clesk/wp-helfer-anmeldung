@@ -2,10 +2,10 @@
 /**
  * Abhängigkeiten des Formular-Skripts: keine.
  *
- * @package TDOT_Helfer
+ * @package Helferblock
  */
 
 return array(
 	'dependencies' => array(),
-	'version'      => defined( 'TDOT_VERSION' ) ? TDOT_VERSION : '1.0.0',
+	'version'      => defined( 'HELFERBLOCK_VERSION' ) ? HELFERBLOCK_VERSION : '1.0.0',
 );

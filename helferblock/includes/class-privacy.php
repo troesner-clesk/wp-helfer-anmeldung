@@ -2,7 +2,7 @@
 /**
  * Anbindung an die Datenschutz-Werkzeuge von WordPress.
  *
- * @package TDOT_Helfer
+ * @package Helferblock
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Auskunft und Löschung über „Werkzeuge“, Textvorschlag für die Datenschutzerklärung.
  */
-final class TDOT_Privacy {
+final class Helferblock_Privacy {
 
 	/**
 	 * Hooks registrieren.
@@ -28,8 +28,8 @@ final class TDOT_Privacy {
 	 * @return array
 	 */
 	public static function exporters( $exporters ) {
-		$exporters['tdot-helfer'] = array(
-			'exporter_friendly_name' => __( 'Helfer-Anmeldungen', 'tdot-helfer' ),
+		$exporters['helferblock'] = array(
+			'exporter_friendly_name' => __( 'Helfer-Anmeldungen', 'helferblock' ),
 			'callback'               => array( __CLASS__, 'export' ),
 		);
 		return $exporters;
@@ -42,8 +42,8 @@ final class TDOT_Privacy {
 	 * @return array
 	 */
 	public static function erasers( $erasers ) {
-		$erasers['tdot-helfer'] = array(
-			'eraser_friendly_name' => __( 'Helfer-Anmeldungen', 'tdot-helfer' ),
+		$erasers['helferblock'] = array(
+			'eraser_friendly_name' => __( 'Helfer-Anmeldungen', 'helferblock' ),
 			'callback'             => array( __CLASS__, 'erase' ),
 		);
 		return $erasers;
@@ -57,14 +57,14 @@ final class TDOT_Privacy {
 	 */
 	public static function export( $email ) {
 		$data     = array();
-		$services = TDOT_Services::all();
-		foreach ( TDOT_Registrations::by_email( $email ) as $row ) {
+		$services = Helferblock_Services::all();
+		foreach ( Helferblock_Registrations::by_email( $email ) as $row ) {
 			$labels = array(
-				__( 'Dienst', 'tdot-helfer' )        => isset( $services[ $row['service'] ] ) ? TDOT_Services::label( $services[ $row['service'] ] ) : $row['label'],
-				__( 'Name', 'tdot-helfer' )          => $row['name'],
-				__( 'E-Mail', 'tdot-helfer' )        => $row['email'],
-				__( 'Telefon', 'tdot-helfer' )       => $row['phone'],
-				__( 'Angemeldet am', 'tdot-helfer' ) => get_date_from_gmt( $row['created_at'], 'd.m.Y H:i' ),
+				__( 'Dienst', 'helferblock' )        => isset( $services[ $row['service'] ] ) ? Helferblock_Services::label( $services[ $row['service'] ] ) : $row['label'],
+				__( 'Name', 'helferblock' )          => $row['name'],
+				__( 'E-Mail', 'helferblock' )        => $row['email'],
+				__( 'Telefon', 'helferblock' )       => $row['phone'],
+				__( 'Angemeldet am', 'helferblock' ) => get_date_from_gmt( $row['created_at'], 'd.m.Y H:i' ),
 			);
 			$item   = array();
 			foreach ( $labels as $name => $value ) {
@@ -75,9 +75,9 @@ final class TDOT_Privacy {
 				);
 			}
 			$data[] = array(
-				'group_id'    => 'tdot-helfer',
-				'group_label' => __( 'Helfer-Anmeldungen', 'tdot-helfer' ),
-				'item_id'     => 'tdot-helfer-' . $row['id'],
+				'group_id'    => 'helferblock',
+				'group_label' => __( 'Helfer-Anmeldungen', 'helferblock' ),
+				'item_id'     => 'helferblock-' . $row['id'],
 				'data'        => $item,
 			);
 		}
@@ -95,8 +95,8 @@ final class TDOT_Privacy {
 	 */
 	public static function erase( $email ) {
 		$removed = 0;
-		foreach ( TDOT_Registrations::by_email( $email ) as $row ) {
-			$removed += (int) TDOT_Registrations::delete( (int) $row['id'] );
+		foreach ( Helferblock_Registrations::by_email( $email ) as $row ) {
+			$removed += (int) Helferblock_Registrations::delete( (int) $row['id'] );
 		}
 		return array(
 			'items_removed'  => $removed,
@@ -111,8 +111,8 @@ final class TDOT_Privacy {
 	 */
 	public static function policy() {
 		wp_add_privacy_policy_content(
-			__( 'Tag der offenen Tür: Helfer', 'tdot-helfer' ),
-			wpautop( esc_html__( 'Wer sich als Helfer anmeldet, übermittelt Name, gewählte Dienste und den Zeitpunkt der Anmeldung, freiwillig auch E-Mail-Adresse und Telefonnummer. Diese Angaben verwenden wir nur, um die Veranstaltung zu organisieren. Sie werden auf dieser Website gespeichert, per E-Mail an die Organisation gesendet und nach der Veranstaltung gelöscht. Zum Schutz vor Missbrauch wird vorübergehend eine Prüfsumme der IP-Adresse gespeichert und spätestens nach etwa einem Tag gelöscht.', 'tdot-helfer' ) )
+			__( 'Helferblock', 'helferblock' ),
+			wpautop( esc_html__( 'Wer sich als Helfer anmeldet, übermittelt Name, gewählte Dienste und den Zeitpunkt der Anmeldung, freiwillig auch E-Mail-Adresse und Telefonnummer. Diese Angaben verwenden wir nur, um die Veranstaltung zu organisieren. Sie werden auf dieser Website gespeichert, per E-Mail an die Organisation gesendet und nach der Veranstaltung gelöscht. Zum Schutz vor Missbrauch wird vorübergehend eine Prüfsumme der IP-Adresse gespeichert und spätestens nach etwa einem Tag gelöscht.', 'helferblock' ) )
 		);
 	}
 }

@@ -2,7 +2,7 @@
 /**
  * Kleiner Schreiber für Excel-Dateien (Office Open XML).
  *
- * @package TDOT_Helfer
+ * @package Helferblock
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * Jede Zelle ist ausdrücklich als Text gespeichert. Ein Name wie „=HYPERLINK(…)“ wird deshalb nie als Formel ausgeführt.
  */
-final class TDOT_Xlsx {
+final class Helferblock_Xlsx {
 
 	/**
 	 * Tabellenblätter: Name und XML.
@@ -211,7 +211,7 @@ final class TDOT_Xlsx {
 	 */
 	private static function zip( array $files ) {
 		require_once ABSPATH . 'wp-admin/includes/file.php';
-		$path = wp_tempnam( 'tdot-helfer' );
+		$path = wp_tempnam( 'helferblock' );
 		try {
 			if ( class_exists( 'ZipArchive' ) ) {
 				$zip = new ZipArchive();
